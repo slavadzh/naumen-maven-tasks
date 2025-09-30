@@ -7,11 +7,30 @@
     <groupId>org.example</groupId>
     <artifactId>maven-tasks</artifactId>
     <version>1.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <modules>
+        <module>core</module>
+    </modules>
 
     <properties>
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
+
+    <profiles>
+        <profile>
+            <id>test-optional</id>
+            <activation>
+                <property>
+                    <name>testOptionalProperty</name>
+                    <value>true</value>
+                </property>
+            </activation>
+            <modules>
+                <module>optional</module>
+            </modules>
+        </profile>
+    </profiles>
 
 </project>
